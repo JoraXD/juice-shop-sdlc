@@ -21,3 +21,7 @@ The check suite runs the patched handlers in process. It uses synthetic users, i
 The original training release is intentionally insecure. Do not expose it publicly. Production mode requires a new RSA key pair mounted outside the tree through JWT_PRIVATE_KEY_PATH and JWT_PUBLIC_KEY_PATH, and an independent ANSWER_HMAC_KEY. The new password-change contract uses a POST body. Existing administrators require trusted provisioning before sign-in.
 
 See the [production plan](docs/production-plan.md) for staging, release gates, rollback and on-call duties. The 26 local checks include one test per original criterion and two additional regressions. Coverage varies by layer. The suite does not replace browser and system acceptance. A workflow that fails before runner assignment provides no build evidence.
+
+## Free local run
+
+From a Git checkout, use Node.js 24, npm, Git, Python 3.10+, shasum and Bash. Run `bash tools/verify-local.sh`. With an existing upstream Git clone, supply its path as the first argument. The script exports the committed revision into a temporary directory, applies the patch, builds, tests and saves local logs under evidence/. No runner registration, cloud billing or production credentials are needed. This is a local verification record. It does not update the Actions status.
