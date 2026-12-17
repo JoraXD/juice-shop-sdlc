@@ -73,8 +73,10 @@ const authA=access(1),authB=access(2),authM=access(3)
 const product = {product:'5',author:actor(1).email,authorId:1,message:'Pear',likedBy:[],likesCount:0}
 async function review() {return await reviews.insert({...product})}
 function change(headers,id,reason) {return invoke(edit,{headers,body:{id,message:'Ripe',moderationReason:reason}})}
-test('T01 | anonymous request establishes no session', async ()=>{
-  const r=await invoke(login)
+test('T01 | incorrect password establishes no session', async ()=>{
+  const count=Object.keys(security.authenticatedUsers.tokenMap).length
+  const r=await invoke(login,{body:{email:actor(1).email,password:randomUUID()}})
+  assert.equal(Object.keys(security.authenticatedUsers.tokenMap).length,count)
   assert.equal(r.status,401); assert.equal(r.body?.authentication,undefined)
 })
 test('T02 | account and privilege stay bound',async()=>{
@@ -190,4 +192,21 @@ test('T90 | trusted identity works and omits sensitive fields',()=>{
  const tok=security.authorize({data:actor(2)})
  assert.equal(security.verifyAccessToken(tok).data.id,2)
  assert.equal(security.verifyAccessToken(tok).data.totpSecret,undefined)
+})
+
+test('SR-27 | a password change validates the current secret and ends prior sessions', async()=>{
+  const update=req('./build/routes/changePassword').changePassword()
+  const headers=access(2), user=fixtures.get(2)
+  user.password=security.hash(password)
+  let writes=0
+  user.update=async fields=>{writes++;user.password=security.hash(fields.password)}
+  const candidate='Green!'+randomUUID().slice(0,12)+'9q'
+  const changeTo=(current,value)=>invoke(update,{headers,body:{current,new:value,repeat:value}})
+  assert.equal((await changeTo(password,'short')).status,400)
+  assert.equal((await changeTo(randomUUID(),candidate)).status,401)
+  assert.equal(writes,0)
+  assert.equal((await changeTo(password,candidate)).status,200)
+  assert.equal(writes,1)
+  assert.equal(user.password,security.hash(candidate))
+  assert.equal((await changeTo(candidate,candidate)).status,401)
 })

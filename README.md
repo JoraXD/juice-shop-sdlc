@@ -19,3 +19,5 @@ node --test --test-force-exit --test-reporter=spec ../qa/controls.cjs
 The check suite runs the patched handlers in process. It uses synthetic users, in-memory SQLite, a real MarsDB test collection, a DOM simulation and a local key pair. It does not expose a server or deploy a production image. A passing run does not imply live security acceptance.
 
 The original training release is intentionally insecure. Do not expose it publicly. Production mode requires a new RSA key pair mounted outside the tree through JWT_PRIVATE_KEY_PATH and JWT_PUBLIC_KEY_PATH, and an independent ANSWER_HMAC_KEY. The new password-change contract uses a POST body. Existing administrators require trusted provisioning before sign-in.
+
+See the [production plan](docs/production-plan.md) for staging, release gates, rollback and on-call duties. The 26 local checks include one test per original criterion and two additional regressions. Coverage varies by layer. The suite does not replace browser and system acceptance. A workflow that fails before runner assignment provides no build evidence.
