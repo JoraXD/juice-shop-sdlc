@@ -9,7 +9,7 @@ out="$root/evidence/local-$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir -p "$out"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
-exec > >(tee "$out/build.log") 2>&1
+{
 echo "Evidence $out"
 echo "Local revision $rev"
 echo "Upstream $base"
@@ -36,3 +36,4 @@ node --test --test-force-exit --test-reporter=spec ../qa/controls.cjs | tee "$ou
 shasum -a 256 build/app.js frontend/dist/frontend/main*.js | tee "$out/build.sha256"
 printf '%s\n' "$rev" "$base" > "$out/revision.txt"
 echo 'LOCAL VERIFICATION PASSED'
+} 2>&1 | tee "$out/build.log"
