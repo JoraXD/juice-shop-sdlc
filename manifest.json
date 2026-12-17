@@ -1,0 +1,122 @@
+{
+  "frontend/package-lock.json": {
+    "before": null,
+    "after": "e006d345afb34cd2a6b2cfbdf5462132ad97a99d13efee3f3f12bc5aa5cef80a"
+  },
+  "frontend/src/app/Services/user.service.ts": {
+    "before": "94ad68d84127aa705a5f65a6fa9f433cc755fe255fa7e1409cc76d680b8c22fa",
+    "after": "5f411f1f46aa13aebabdf96fc6e6b47de33ea8e32da405e37bd813ffc66e2026"
+  },
+  "frontend/src/app/change-password/change-password.component.html": {
+    "before": "de0cbcd1e03253861d180211ab0f23ae59f7201098f2cf595d6ce71e6ae86207",
+    "after": "7a8814ef055a0ac6cef40dfbabd98056189eb6173aeb762db87e2c4269999667"
+  },
+  "frontend/src/app/change-password/change-password.component.ts": {
+    "before": "53bcf56624f511b2d285ae77afc48eb295ace9afb153f190ae8adcdd267e2ce0",
+    "after": "87e265eeb0572de90100e0634367cd3884f46503f0db3325e495df9bb0d77ff9"
+  },
+  "frontend/src/app/forgot-password/forgot-password.component.html": {
+    "before": "2b6dff7ea0652ac26b5fd38f0a362bf87f5bc9ea2e8ee99e0bd028b3c4b8c4ac",
+    "after": "2794ba7d25c627c3a94e1d02be91ff3f81a091bf99521bec2e829c48600882a0"
+  },
+  "frontend/src/app/forgot-password/forgot-password.component.ts": {
+    "before": "c006a6223eeee677557fbbb312c7ac5414f2d4afb2027344729059de6a7f82cd",
+    "after": "2ae211e1c2bcd7cf6aebcfbce2ef8348e4ba84bea51ba1b197760bac81199362"
+  },
+  "frontend/src/app/register/register.component.html": {
+    "before": "2e31ad5b2c2ecf64beab70f6cbe73e2aa9c65d1c24771f06630676cce743bcc6",
+    "after": "d6c08c47a7a5972157370a8bece1461fc246d4b39a330d06c977f265c0e02ff0"
+  },
+  "frontend/src/app/register/register.component.ts": {
+    "before": "4d086d08ddda2cc946ab31dd216599cb6629b3085c9bcefe091058a937845081",
+    "after": "67dc3d83f6136ccad30c4a340703753286beb2878aad603304ffb5b28b1a6a86"
+  },
+  "frontend/src/app/search-result/search-result.component.html": {
+    "before": "7736a256738752b90ff090c98174e2baff81d34e71e61718ee26c4f20f500929",
+    "after": "bde64dad919a2af948e171d35290107aa78ce9017730eb64ca03d438893c8b29"
+  },
+  "frontend/src/app/search-result/search-result.component.ts": {
+    "before": "a561372334c0ed227381cd282201abd0720a7e6f870f3b8f5a8dba625b2bfc12",
+    "after": "2dfad9ac28a3fd2deac10d44ca8c7b646f0b4cef76f42206ee92ff9a1ab8f1f3"
+  },
+  "lib/insecurity.ts": {
+    "before": "c3496760cac6a5fde403bf739a8ab5e2536d2bbc57a6e3b6a0ac50b01a6e8b8d",
+    "after": "a30fb7a2bb3db68d00ea343103c039d8e305d5114f23b68dfc0d407d05dec87d"
+  },
+  "lib/passwordPolicy.ts": {
+    "before": null,
+    "after": "db5ac46fc9e0ca5a7fba4f3d9889b563e974496d5664e4294e75591776499621"
+  },
+  "lib/tokenPolicy.ts": {
+    "before": null,
+    "after": "c7e44ec185722ab510919f754ae019442f7e839aa42f9ac2f2103e1493b71fa1"
+  },
+  "lib/xml.ts": {
+    "before": "5ce88c29216dceb3a14393476df0729719cebc4e5a59b47e033ca67cb9a8c357",
+    "after": "dd97166260bd12d3ecc84d7832daa04f30abcc1f3e6c4aa972905ce09d8951bd"
+  },
+  "package-lock.json": {
+    "before": null,
+    "after": "a86e9d274ff24d53b9792744f880098fb99328e40f9de3772d23a7220a25d82c"
+  },
+  "package.json": {
+    "before": "e582b8e132fb6fa82e10f496e8ee55c8d9617f4ba19fc50ad87547bf8d281d87",
+    "after": "274e3fb49c634ec344cdc6c23a7749284d0e77d322a360e1725af515db9da22f"
+  },
+  "routes/2fa.ts": {
+    "before": "5c899e51dc17e5576b1d8041038b003ebfe35253e062a30aa01bc631d7df4996",
+    "after": "94b907272b8764ee278fb68581b9cb883818460fd7b33f3f6f9ad30277e0e45e"
+  },
+  "routes/basket.ts": {
+    "before": "89dc1768e5e5b7c34ae22b753140cfe4ba529903d4d743e7fc5ef28be5b49dd3",
+    "after": "f85a0f68b39ba0d2f36ef738e2ab57530bc32d6dbb5118189663d4b6d2ef2e51"
+  },
+  "routes/changePassword.ts": {
+    "before": "8856fd47ef909e64924def8f29c9bf282881aea3658bd7bb94f177aadee422a4",
+    "after": "07068fb5070d53a6dc67554243270f2bbf350081043be2f790718567e527ba7c"
+  },
+  "routes/createProductReviews.ts": {
+    "before": "ee550527ecdd43b8c4d506cebe2b3886f63cf89316bc8723ee35406473a9c746",
+    "after": "9da9187c1f765ad551149fa197a2b9d7078146f0cdacfc969c1152c4de947d50"
+  },
+  "routes/currentUser.ts": {
+    "before": "b91a6dee202f62b69b27c0b6b6b4c0bacaa6621a2c8c2fd706baf1154e0d4886",
+    "after": "715f060f78fb40b5879f6f5dc079a4591649a006b0433e005a9bbf0643ecd4b7"
+  },
+  "routes/fileUpload.ts": {
+    "before": "c2a5c6d051272fe45683fbf67d4beb707c28fb09450b21d514a59d732b376aa0",
+    "after": "c564172dbeb09252ba7e590782352ad5ffb82b495bbf5d2d704c797e20600c6f"
+  },
+  "routes/login.ts": {
+    "before": "cf11d682edff6744bcb54339bce4b2dd6da5e80f9038facd7605df857b0a0b7b",
+    "after": "3c621053899ce8ccd7afde0f200a6dbf2de70f36b161afef0fc4c441a7a70ef5"
+  },
+  "routes/redirect.ts": {
+    "before": "f1345c3bb3a276a4e80db74f5d1eee04cd62013e8d4d7730ef92153154484607",
+    "after": "02095ff6c94bd73a0f07e9fc252aafb9e320b494bee04bb773100bb642455fe3"
+  },
+  "routes/resetPassword.ts": {
+    "before": "c79c198fd0c860afe1bc321daf210736b88745d311d0a07a450b0288b44b578a",
+    "after": "afa3f337dc8fa8622d4771c2b35bbee45222a2daa03f34f5e665393ad3bec7b1"
+  },
+  "routes/search.ts": {
+    "before": "de09bfc4040fc88073dbb85a7d1ef0171388abb4775eedc78578a48167853057",
+    "after": "a069cc592b769f495fe2fd394fc5c9cbb7e2fb59e9ea3b0c155b01c7d35c25a7"
+  },
+  "routes/showProductReviews.ts": {
+    "before": "5159697e5a419fee472b6dba1869c3e6548cbeee435681ee2f8e38c5edc8e61f",
+    "after": "6af84dd487b336fbfeec3a3b430964bed28877e921a9850566b14e956b3e0073"
+  },
+  "routes/updateProductReviews.ts": {
+    "before": "711928a6d6188c2413e3df62c85db1e77f8fe7ad04e5605e6588de42e9dd6ad2",
+    "after": "aa15269e8e88c117459c0a41340df4f907b5977aa6d5bdfbc231795b7d73f271"
+  },
+  "routes/updateUserProfile.ts": {
+    "before": "2eec586af91cd04ab60503ec3477e52dd7c524cfdbfad9ffcfeb4000a23b0641",
+    "after": "0aef51e9cf33e076bea6501122adbf4312f3eaefbd5e81bef9cc876e52b4849a"
+  },
+  "server.ts": {
+    "before": "1774fac7f05f9f78fad0b4f82a10eaf0d2ef5b2522ddbe75133e65e423c0a90b",
+    "after": "c9b6f42fa6a840ee643c89dc61eeea856594f91a75ef35341f4d0f6864849b67"
+  }
+}

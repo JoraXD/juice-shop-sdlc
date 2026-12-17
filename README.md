@@ -1,0 +1,21 @@
+# Juice Shop SDLC · v20.2.0
+
+This repository contains the changed application files under overlay, a source-integrity manifest, and a GitHub Actions workflow. The upstream training project stays at commit 5658473cf8814459bf89000ce373b20ed0b4eb37. Its unrelated workflows and training data are not republished here.
+
+Use a clean project directory with Node.js 24 and Python 3.10 or later. Run the following from the root of this repository.
+
+```sh
+git clone --branch v20.2.0 --depth 1 https://github.com/juice-shop/juice-shop.git app
+test "$(git -C app rev-parse HEAD)" = 5658473cf8814459bf89000ce373b20ed0b4eb37
+python3 apply.py app
+cd app
+npm ci --package-lock=true --ignore-scripts --no-audit --no-fund
+(cd frontend && npm ci --package-lock=true --ignore-scripts --no-audit --no-fund)
+npm run build:server
+(cd frontend && ./node_modules/.bin/ng build --configuration production)
+node --test --test-force-exit --test-reporter=spec ../qa/controls.cjs
+```
+
+The check suite runs the patched handlers in process. It uses synthetic users, in-memory SQLite, a real MarsDB test collection, a DOM simulation and a local key pair. It does not expose a server or deploy a production image. A passing run does not imply live security acceptance.
+
+The original training release is intentionally insecure. Do not expose it publicly. Production mode requires a new RSA key pair mounted outside the tree through JWT_PRIVATE_KEY_PATH and JWT_PUBLIC_KEY_PATH, and an independent ANSWER_HMAC_KEY. The new password-change contract uses a POST body. Existing administrators require trusted provisioning before sign-in.
