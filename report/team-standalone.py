@@ -188,6 +188,7 @@ body('We studied eight security problems in the shop. For each one, we compared 
 body('Of the 24 checks in the lab record, 13 passed and 11 fell short. After the changes, all 26 automated tests passed locally and on GitHub Actions. On 18 December we repeated the eight cases on the rebuilt running shop: 28 checks passed and the guest path passed 8 of 8.')
 sect('Project identification')
 body(anchor(repo,'JoraXD/juice-shop-sdlc')+'   /   '+anchor(repo+'/actions/runs/50167295617','GitHub Actions run 50167295617'))
+body('Project folder on Yandex Disk: <a href="https://disk.yandex.ru/d/tcab7gKUR921lg">https://disk.yandex.ru/d/tcab7gKUR921lg</a>')
 body('The case studies include source excerpts and test results. The appendices reproduce the recorded security checks, hosted test output, scanner summaries and browser observations.')
 txt(L,y+10,'Commit   '+tip,9.5,'M',muted)
 
