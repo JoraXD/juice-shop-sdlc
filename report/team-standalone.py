@@ -462,7 +462,7 @@ sect('Keeping keys out of the code')
 body('We would store the signing keys outside the repository and give each environment its own keys. To replace a pair, we would pause new requests, replace both keys together and end old sessions. Then we would check that users can sign in again.')
 sect('Starting with a small group of users')
 table(['Traffic','Minimum observation','What we would watch'],[('5%','15 minutes and 500 requests','Login, basket privacy and review history.'),('25%','30 minutes and 2,000 requests','Errors, response times and logout.'),('100%','60 minutes of extra monitoring','Alerts and the version running on each server.')],[15,37,48],9.4,6)
-body('We chose these numbers for the project. We would keep the same build at each step and wait longer if too few requests came in to make a useful comparison.')
+body('We chose these numbers for the project. In a synthetic lab proxy test, 200 requests per stage sent 9 to the candidate at 5%, 47 at 25% and 200 at 100%; keys were synthetic, not customers. The observation times remain targets.')
 head('10   /   Maintenance','What we would do after release','We would compare the new version with the last 24 hours of normal traffic. The numbers below are proposed alert settings. We have no production data to say how often these alerts would go off.')
 table(['Problem','When we would act','First step'],[
 ('Privacy or access','One confirmed case of a buyer reading someone else’s data, an unauthorized edit or a missing moderator record.','Stop the release, limit access to the feature and keep the relevant logs.'),
