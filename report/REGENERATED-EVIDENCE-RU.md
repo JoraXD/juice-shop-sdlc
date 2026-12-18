@@ -61,3 +61,7 @@ T42: публичный GET не отдаёт историю модерации;
 ## GitHub Actions staging CD (18.12.2026)
 
 Run 50339475840 (`staging-cd.yml`, main @ 4b19f85): success, 3m40s. Job rebuilt the patched image (digest `sha256:1bc7c44…`), previous ready 8.59 s, candidate ready 3.29 s, rollback 3.25 s / failCount 2, DRILL OK. Evidence: `github-actions-50339475840/summary.json` и `drill.log`, `run.json`.
+
+## Короткий повтор канарейки (18.12, после перезапуска)
+
+`canary-synthetic-small.json`: 200 запросов на стадию, все ответы 200. 5% → 9 candidate / 191 previous; 25% → 47 / 153; 100% → 200 / 0. Это короткий smoke-тест распределения; 15/30/60 минут и 500/2000 запросов не выполнялись, поэтому canary остаётся целью плана.
