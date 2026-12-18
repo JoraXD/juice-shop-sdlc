@@ -1,0 +1,68 @@
+name: Staging CD drill
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cd/**'
+      - '.github/workflows/staging-cd.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  staging-cd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CD_PREV_IMAGE: bkimminich/juice-shop:v20.2.0
+      CD_CANDIDATE_IMAGE: juiceshop-patched:sdlc
+      CD_BAD_IMAGE: nginx:1.27-alpine
+      CD_PREV_SQLI: token
+      CD_CANDIDATE_SQLI: reject
+    steps:
+      - name: Check out project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned upstream
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: juice-shop/juice-shop
+          ref: 5658473cf8814459bf89000ce373b20ed0b4eb37
+          path: app
+          persist-credentials: false
+
+      - name: Apply project overlay
+        run: python3 apply.py app
+
+      - name: Restore code-snippet boundary comments
+        run: python3 cd/restore_markers.py app
+
+      - name: Build patched image
+        run: docker build -t juiceshop-patched:sdlc -f cd/Dockerfile .
+
+      - name: Promote, reject a bad release and roll back
+        run: python3 cd/cd_drill.py run
+
+      - name: Collect drill evidence
+        if: always()
+        run: |
+          mkdir -p cd-evidence
+          if [ -d "$HOME/juiceshop-cd/evidence" ]; then
+            cp -R "$HOME/juiceshop-cd/evidence/." cd-evidence/
+          fi
+
+      - name: Upload drill evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: staging-cd-${{ github.run_id }}
+          path: cd-evidence/
+          retention-days: 14
+          if-no-files-found: warn
