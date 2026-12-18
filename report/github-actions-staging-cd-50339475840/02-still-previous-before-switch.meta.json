@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "version": "20.2.0",
+  "bodyFile": "02-still-previous-before-switch.json",
+  "base": "http://127.0.0.1:3080",
+  "at": "2026-12-18T16:37:55Z"
+}

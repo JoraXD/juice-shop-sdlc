@@ -55,7 +55,7 @@ def finish():
    24:'Workflow runs and commit identifiers: pp. 21–23.',
    25:'Full hosted regression output: p. 31.',
    26:'Isolated staging rehearsal on 18 Dec 2026; no public deployment.',
-   27:'Lab rollback measured at 3.31 seconds; production targets remain proposed.',
+   27:'Lab rollback measured at 3.25 and 3.31 seconds; production targets remain proposed.',
    28:'Test records: pp. 30–33.',
    30:'Recorded baseline criteria and three automated regression runs.',
    31:'GitHub Actions run 50167295617; selected build and test evidence.',
@@ -404,7 +404,7 @@ flow([('Get the code','Project files and Juice Shop','The workflow selects the e
 ('Save the results','Logs and file hashes','The workflow asks GitHub to keep the available results for 14 days. This step requires a running job.')])
 sect('Why the local copy hid the problem')
 body('A rule in .gitignore skipped every folder called app. It left out nine Angular files that were still on a local computer. When we tried commit f42e45b locally, the file check stopped at the first missing file. We changed the rule to /app/ so it only skipped the folder at the project root. The next check found all 30 files.')
-body('We automated continuous integration (CI). For delivery, a local controller on 18 December promoted the patched image only after a health check and restored the previous image in 3.31 seconds (pp. 26–27). The GitHub job still does not deploy.')
+body('We automated continuous integration (CI). On 18 December GitHub Actions run 50339475840 built the patched image, promoted it only after a health check and restored the previous image in 3.25 seconds (pp. 26–27).')
 head('09   /   Local tests','Repeating the build on a local computer','We built the server and the web interface twice, once with Node.js 24 and once with Node.js 25. We used the same application files and the same tests both times.')
 table(['Runtime on macOS arm64','Server','Angular production','Checks','Skipped'],[('Node 24.24.0 · npm 11.21.3','Built','Built','26 / 26','0'),('Node 25.9.0 · npm 11.12.1','Built','Built','26 / 26','0')],[33,14,24,16,13],9.5,7)
 sect('Why there are 26 tests')
@@ -429,7 +429,7 @@ table(['Step','Result'],[
 ('Evidence','GitHub saved the test log, source revision and build hashes.')],[30,70],9.7,6)
 sect('Comparing the results')
 body('We downloaded the artifact from '+anchor(hosted['url'],'run 50167295617')+'. Its revision matches 5d89c96. We compared both SHA-256 hashes with our local results and they matched. This increases our confidence that another machine can reproduce the build.')
-note('What this result means','The CI job ran successfully on GitHub. It did not deploy the application or repeat every browser test. A separate local drill later promoted and rolled back the patched image (pp. 26–27). We would still repeat the browser tests before a real release.')
+note('What this result means','The CI job ran successfully on GitHub. It did not repeat every browser test. A later GitHub Actions run 50339475840 built the patched image, promoted it through a staging gate and rolled it back (pp. 26–27). We would still repeat the browser tests before a real release.')
 def pair(title,names,caps,desc):
  global y
  head('09   /   GitHub Actions     •     Chrome captures',title,desc)
@@ -470,10 +470,10 @@ table(['Problem','When we would act','First step'],[
 ('Slow pages','For ten minutes, the 95th percentile of response time is over twice its usual value.','Check which requests slowed down and move users back if the issue continues.'),
 ('Failed logins','At least 20 rejections in ten minutes and three times the usual rate.','Check if a change to login caused the failures.')],[21,43,36],9.4,6)
 sect('Example of a rollback')
-body('On 18 December 2026 we timed a rollback on the isolated copy. The live container was our patched image, digest sha256:b82997…. We stopped the official v20.2.0 container, then killed the live one. A watchdog saw two failed health checks, started the saved container and switched traffic back.')
-body('The gateway then returned version 20.2.0 from the official image (sha256:8739101…). The time from the kill to that response was 3.31 seconds. Each release had its own data volume. Both images report version 20.2.0, so we distinguished them by the login probe and image digest; the menu could not.')
-body('If a customer saw another person’s basket, we would still stop the rollout, keep the request ID and build version, and check that the last safe version matches the database before switching back. The targets remain 10 minutes to acknowledge an incident, one hour to restore service and at most 15 minutes of lost writes. The 3.31 second result is this lab exercise with an already initialized container.')
-body('A separate trial recreated the previous container with docker run after the kill and reached the gateway in 2.62 seconds. The gateway response also names the image digest in the X-Staging-Digest header. Neither number is a production measurement.')
+body('We ran this rollback drill locally and in GitHub Actions run 50339475840. That job rebuilt the patched image (digest sha256:1bc7c44…). We stopped the official v20.2.0 container and killed the live one; after two failed health checks a watchdog started the saved container and restored traffic.')
+body('The gateway then returned 20.2.0 from the official image (sha256:8739101…). Kill to response: 3.25 s on GitHub, 3.31 s locally. The releases used separate data volumes. Both images report 20.2.0, so we used the login probe and image digest; the menu could not distinguish them.')
+body('If a customer saw another person’s basket, we would still stop the rollout, keep the request ID and build version, and check that the last safe version matches the database before switching back. The targets remain 10 minutes to acknowledge an incident, one hour to restore service and at most 15 minutes of lost writes. Both timings come from this lab exercise with an already initialized container.')
+body('A separate trial recreated the previous container with docker run after the kill and reached the gateway in 2.62 seconds. The gateway response also names the image digest in the X-Staging-Digest header. None of these times is a production measurement.')
 sect('Regular checks')
 table(['When','Task'],[('Daily','Check backups, uptime and missing logs.'),('Weekly','Review security updates and assign urgent fixes.'),('Monthly','Review account permissions and remove access that is no longer needed.'),('Quarterly','Practice a restore, replace test keys and review changes to the threat model.')],[20,80],9.3,5)
 head('11   /   Conclusion','What we learned from the tests','The basket tests gave us a clear result. The owner received the basket. Both a second buyer and a request for a missing basket received an empty 404 response. Appendices A and B show the corresponding test IDs and results.')
@@ -492,7 +492,7 @@ body('<b>Release decision.</b> We keep this build in the lab. GitHub can build a
 head('12   /   References and evidence','Project references and evidence index','The following references identify the application, the project revision and the technical guidance used in the report. The appendices contain the records used to support the results.')
 sect('Project identifiers')
 body('<b>Application.</b> OWASP Juice Shop v20.2.0. The upstream commit and tree identifier are reproduced on page 21.')
-body('<b>Project.</b> JoraXD/juice-shop-sdlc. Revision 5d89c965fe2f015abded8e40c294bb1ecdff150d. GitHub Actions run 50167295617, completed successfully on 17 December 2026.')
+body('<b>Project.</b> JoraXD/juice-shop-sdlc. Verification used revision 5d89c965fe2f015abded8e40c294bb1ecdff150d, GitHub Actions run 50167295617 (17 December 2026). Staging CD used revision 4b19f85f60708226ecf88ba0aad177f19cc62cfd, run 50339475840 (18 December 2026).')
 sect('Technical references')
 body('OWASP Cheat Sheet Series. SQL Injection Prevention Cheat Sheet. Guidance on separating database queries from input values.')
 body('Angular documentation. Security. Guidance on template binding and interpreting HTML.')

@@ -1,0 +1,136 @@
+2026-12-18T16:37:35Z evidence /home/runner/juiceshop-cd/evidence/20261218T163735Z
+2026-12-18T16:37:35Z + docker version --format client={{.Client.Version}} server={{.Server.Version}}
+2026-12-18T16:37:35Z client=29.4.2 server=29.4.2
+2026-12-18T16:37:35Z + docker pull -q bkimminich/juice-shop:v20.2.0
+2026-12-18T16:37:40Z docker.io/bkimminich/juice-shop:v20.2.0
+2026-12-18T16:37:40Z using local image juiceshop-patched:sdlc
+2026-12-18T16:37:40Z + docker pull -q nginx:1.27-alpine
+2026-12-18T16:37:42Z docker.io/library/nginx:1.27-alpine
+2026-12-18T16:37:42Z + docker network create js-cd-net
+2026-12-18T16:37:42Z 0eb020e77c22755f8ed1c13c1b9d35d7133d2b8a76f1be28d0f7f0a3480a3bb5
+2026-12-18T16:37:42Z + docker rm -f js-cd-blue
+2026-12-18T16:37:42Z Error response from daemon: No such container: js-cd-blue
+2026-12-18T16:37:42Z + docker rm -f js-cd-green
+2026-12-18T16:37:42Z Error response from daemon: No such container: js-cd-green
+2026-12-18T16:37:42Z + docker rm -f js-cd-bad
+2026-12-18T16:37:42Z Error response from daemon: No such container: js-cd-bad
+2026-12-18T16:37:42Z + docker volume create js-cd-data-blue
+2026-12-18T16:37:42Z js-cd-data-blue
+2026-12-18T16:37:42Z + docker volume create js-cd-data-green
+2026-12-18T16:37:42Z js-cd-data-green
+2026-12-18T16:37:43Z image bkimminich/juice-shop:v20.2.0 id=sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b digests=['bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b'] user='65532'
+2026-12-18T16:37:43Z image juiceshop-patched:sdlc id=sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086 digests=['juiceshop-patched@sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086'] user='65532'
+2026-12-18T16:37:43Z image nginx:1.27-alpine id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 digests=['nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10'] user=''
+2026-12-18T16:37:43Z STEP deploy previous release
+2026-12-18T16:37:43Z + docker rm -f js-cd-blue
+2026-12-18T16:37:43Z Error response from daemon: No such container: js-cd-blue
+2026-12-18T16:37:43Z + docker run -d --name js-cd-blue --network js-cd-net -p 127.0.0.1:3017:3000 --memory 1536m --pids-limit 512 --security-opt no-new-privileges:true --cap-drop ALL -v js-cd-data-blue:/juice-shop/data bkimminich/juice-shop:v20.2.0
+2026-12-18T16:37:48Z 33afd64fa80c6640b31be003abcc71919e14e8c77279982a97944cf12c9748a5
+2026-12-18T16:37:51Z sqli 01-previous-sqli status=200 token=True body='{"authentication":{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWR'
+2026-12-18T16:37:51Z gateway -> blue bkimminich/juice-shop:v20.2.0 bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b
+2026-12-18T16:37:51Z probe 01-initial-via-gateway status=200 version=20.2.0
+2026-12-18T16:37:51Z previous live version=20.2.0 ready=8.6s
+2026-12-18T16:37:51Z STEP promote candidate
+2026-12-18T16:37:51Z + docker rm -f js-cd-green
+2026-12-18T16:37:51Z Error response from daemon: No such container: js-cd-green
+2026-12-18T16:37:51Z + docker run -d --name js-cd-green --network js-cd-net -p 127.0.0.1:3020:3000 --memory 1536m --pids-limit 512 --security-opt no-new-privileges:true --cap-drop ALL -v js-cd-data-green:/juice-shop/data juiceshop-patched:sdlc
+2026-12-18T16:37:52Z 491d5c9f93e39e487090651f5cfd5c83d84e6a82549aa4726ecabc9690169a97
+2026-12-18T16:37:55Z sqli 02-candidate-sqli status=401 token=False body='Invalid email or password.'
+2026-12-18T16:37:55Z probe 02-still-previous-before-switch status=200 version=20.2.0
+2026-12-18T16:37:55Z gateway -> green juiceshop-patched:sdlc juiceshop-patched@sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086
+2026-12-18T16:37:55Z probe 03-promoted-via-gateway status=200 version=20.2.0
+2026-12-18T16:37:55Z sqli 03-promoted-sqli status=401 token=False body='Invalid email or password.'
+2026-12-18T16:37:55Z candidate live version=20.2.0
+2026-12-18T16:37:55Z chrome missing, skip screenshot
+2026-12-18T16:37:55Z chrome missing, skip screenshot
+2026-12-18T16:37:55Z STEP reject bad release
+2026-12-18T16:37:55Z + docker rm -f js-cd-bad
+2026-12-18T16:37:55Z Error response from daemon: No such container: js-cd-bad
+2026-12-18T16:37:55Z + docker run -d --name js-cd-bad --network js-cd-net -p 127.0.0.1:3099:80 --memory 1536m --pids-limit 512 --security-opt no-new-privileges:true --cap-drop ALL nginx:1.27-alpine
+2026-12-18T16:37:55Z 9e5479175e6f660633c2aa2184d06d07e4523781b93031cca4c1499c746eb817
+2026-12-18T16:37:58Z js-cd-bad exited with --cap-drop ALL; recreating without it
+2026-12-18T16:37:58Z 2026/12/18 16:37:55 [emerg] 1#1: chown("/var/cache/nginx/client_temp", 101) failed (1: Operation not permitted)
+nginx: [emerg] chown("/var/cache/nginx/client_temp", 101) failed (1: Operation not permitted)
+
+2026-12-18T16:37:58Z + docker rm -f js-cd-bad
+2026-12-18T16:37:58Z js-cd-bad
+2026-12-18T16:37:58Z + docker run -d --name js-cd-bad --network js-cd-net -p 127.0.0.1:3099:80 --memory 1536m --pids-limit 512 --security-opt no-new-privileges:true nginx:1.27-alpine
+2026-12-18T16:37:58Z 607361b158a959763ac03eb94210825d7a7e26cef37fcf39f86d38008ae1c3fd
+2026-12-18T16:37:59Z bad direct status=404 version=None body=b'<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not F'
+2026-12-18T16:37:59Z probe 04-after-bad-promote-gateway status=200 version=20.2.0
+2026-12-18T16:37:59Z sqli 04-after-bad-sqli status=401 token=False body='Invalid email or password.'
+2026-12-18T16:37:59Z + docker rm -f js-cd-bad
+2026-12-18T16:37:59Z js-cd-bad
+2026-12-18T16:37:59Z STEP stop previous slot, then crash the candidate
+2026-12-18T16:37:59Z + docker stop -t 5 js-cd-blue
+2026-12-18T16:37:59Z js-cd-blue
+2026-12-18T16:37:59Z probe 05-previous-stopped-gateway-still-candidate status=200 version=20.2.0
+2026-12-18T16:38:01Z chaos: docker kill js-cd-green
+2026-12-18T16:38:01Z + docker kill js-cd-green
+2026-12-18T16:38:01Z watchdog probe fail #1 status=502
+2026-12-18T16:38:01Z js-cd-green
+2026-12-18T16:38:02Z watchdog probe fail #2 status=502
+2026-12-18T16:38:02Z AUTO-ROLLBACK start retained previous slot
+2026-12-18T16:38:02Z + docker start js-cd-blue
+2026-12-18T16:38:02Z js-cd-blue
+2026-12-18T16:38:04Z gateway -> blue bkimminich/juice-shop:v20.2.0 bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b
+2026-12-18T16:38:04Z AUTO-ROLLBACK confirmed version=20.2.0 elapsed=3.25s
+2026-12-18T16:38:04Z probe 06-rolled-back-via-gateway status=200 version=20.2.0
+2026-12-18T16:38:04Z sqli 06-rolled-back-sqli status=200 token=True body='{"authentication":{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWR'
+2026-12-18T16:38:04Z chrome missing, skip screenshot
+2026-12-18T16:38:04Z chrome missing, skip screenshot
+2026-12-18T16:38:04Z js-cd-green	Exited (137) 3 seconds ago	juiceshop-patched:sdlc	
+js-cd-blue	Up 2 seconds	bkimminich/juice-shop:v20.2.0	127.0.0.1:3017->3000/tcp
+2026-12-18T16:38:04Z DRILL OK
+2026-12-18T16:38:04Z {
+  "startedAt": "2026-12-18T16:37:43Z",
+  "steps": [
+    {
+      "step": "deploy-previous",
+      "image": "bkimminich/juice-shop:v20.2.0",
+      "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+      "version": "20.2.0",
+      "readySeconds": 8.59,
+      "capDrop": true,
+      "directReadySeconds": 0.01
+    },
+    {
+      "step": "promote-candidate",
+      "image": "juiceshop-patched:sdlc",
+      "digest": "juiceshop-patched@sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086",
+      "version": "20.2.0",
+      "previousKept": "bkimminich/juice-shop:v20.2.0",
+      "readySeconds": 3.29,
+      "capDrop": true,
+      "gateHeldPrevious": "20.2.0"
+    },
+    {
+      "step": "reject-bad-release",
+      "image": "nginx:1.27-alpine",
+      "directStatus": 404,
+      "parsedVersion": null,
+      "gatewayUnchanged": "20.2.0",
+      "capDrop": false
+    },
+    {
+      "step": "auto-rollback",
+      "killed": "juiceshop-patched:sdlc",
+      "restored": "bkimminich/juice-shop:v20.2.0",
+      "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+      "restoredDirect": "20.2.0",
+      "restoredGateway": "20.2.0",
+      "elapsedSeconds": 3.25,
+      "failCount": 2
+    }
+  ],
+  "finishedAt": "2026-12-18T16:38:04Z",
+  "gateway": "http://127.0.0.1:3080",
+  "final": {
+    "slot": "blue",
+    "upstream": "http://127.0.0.1:3017",
+    "image": "bkimminich/juice-shop:v20.2.0",
+    "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+    "imageId": "sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+    "switchedAt": "2026-12-18T16:38:04Z"
+  }
+}

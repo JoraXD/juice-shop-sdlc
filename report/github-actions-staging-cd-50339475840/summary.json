@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-18T16:37:43Z",
+  "steps": [
+    {
+      "step": "deploy-previous",
+      "image": "bkimminich/juice-shop:v20.2.0",
+      "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+      "version": "20.2.0",
+      "readySeconds": 8.59,
+      "capDrop": true,
+      "directReadySeconds": 0.01
+    },
+    {
+      "step": "promote-candidate",
+      "image": "juiceshop-patched:sdlc",
+      "digest": "juiceshop-patched@sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086",
+      "version": "20.2.0",
+      "previousKept": "bkimminich/juice-shop:v20.2.0",
+      "readySeconds": 3.29,
+      "capDrop": true,
+      "gateHeldPrevious": "20.2.0"
+    },
+    {
+      "step": "reject-bad-release",
+      "image": "nginx:1.27-alpine",
+      "directStatus": 404,
+      "parsedVersion": null,
+      "gatewayUnchanged": "20.2.0",
+      "capDrop": false
+    },
+    {
+      "step": "auto-rollback",
+      "killed": "juiceshop-patched:sdlc",
+      "restored": "bkimminich/juice-shop:v20.2.0",
+      "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+      "restoredDirect": "20.2.0",
+      "restoredGateway": "20.2.0",
+      "elapsedSeconds": 3.25,
+      "failCount": 2
+    }
+  ],
+  "finishedAt": "2026-12-18T16:38:04Z",
+  "gateway": "http://127.0.0.1:3080",
+  "final": {
+    "slot": "blue",
+    "upstream": "http://127.0.0.1:3017",
+    "image": "bkimminich/juice-shop:v20.2.0",
+    "digest": "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+    "imageId": "sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+    "switchedAt": "2026-12-18T16:38:04Z"
+  }
+}

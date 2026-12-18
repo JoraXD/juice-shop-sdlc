@@ -12,7 +12,7 @@
 | Staging | QA lead | Eight browser checks, owner and moderator accounts, migration rehearsal, restore and rollback timing | A functional regression, missing audit data or failed recovery drill |
 | Release | Release manager and SRE | Signed image digest, environment diff, change window, previous approved digest and on-call handover | No safe rollback, inadequate telemetry or missing sign-off |
 
-Require the verification job on the protected main branch before merge. Configure protected deployment environments with independent approval and no self-approval. These are control requirements for the future service. This repository implements the verification workflow only.
+Require the verification job on the protected main branch before merge. Configure protected deployment environments with independent approval and no self-approval. These are control requirements for the future service. The assurance workflow implements verification; the separate staging-cd workflow runs the isolated promotion and rollback drill on a GitHub runner. Neither is a production deployment.
 
 ## 2. Prepare a production candidate
 

@@ -25,3 +25,7 @@ See the [production plan](docs/production-plan.md) for staging, release gates, r
 ## Free local run
 
 From a Git checkout, use Node.js 24, npm, Git, Python 3.10+, shasum and Bash. Run `bash tools/verify-local.sh`. With an existing upstream Git clone, supply its path as the first argument. The script exports the committed revision into a temporary directory, applies the patch, builds, tests and saves local logs under evidence/. No runner registration, cloud billing or production credentials are needed. This is a local verification record. It does not update the Actions status.
+
+## Staging CD on GitHub Actions
+
+`.github/workflows/staging-cd.yml` rebuilds the patched image and runs the isolated promotion, bad-release and rollback drill on a GitHub runner (`127.0.0.1` only). The first successful record is run 50339475840; its summary and probe JSON are in `report/github-actions-staging-cd-50339475840/`, and [docs/staging-cd.md](docs/staging-cd.md) describes the workflow. This is a staging exercise, not a production deployment.

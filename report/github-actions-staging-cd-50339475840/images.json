@@ -1,0 +1,29 @@
+{
+  "bkimminich/juice-shop:v20.2.0": {
+    "ref": "bkimminich/juice-shop:v20.2.0",
+    "id": "sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+    "repoDigests": [
+      "bkimminich/juice-shop@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b"
+    ],
+    "created": "2026-08-10T21:39:03.532996153Z",
+    "user": "65532"
+  },
+  "juiceshop-patched:sdlc": {
+    "ref": "juiceshop-patched:sdlc",
+    "id": "sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086",
+    "repoDigests": [
+      "juiceshop-patched@sha256:1bc7c44ba097173bbcd6d7bb444ab2c7890fa69816fed0408e3d46b35f4c6086"
+    ],
+    "created": "2026-12-18T16:36:43.278631164Z",
+    "user": "65532"
+  },
+  "nginx:1.27-alpine": {
+    "ref": "nginx:1.27-alpine",
+    "id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10",
+    "repoDigests": [
+      "nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+    ],
+    "created": "2025-04-16T14:50:31Z",
+    "user": ""
+  }
+}

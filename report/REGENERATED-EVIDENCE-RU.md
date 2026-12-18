@@ -56,3 +56,8 @@ T42: публичный GET не отдаёт историю модерации;
 `canary_proxy.py` делил запросы по `X-Canary-Key` (SHA-256 → 0…9999) для 5 / 25 / 100%; `canary-synthetic.json` — журнал.
 На 5% получено 85 из 2000 (4.25%), но 198 ответов — 502; на 25% и 100% контейнеры после нагрузки завершились с exit 133.
 Долю 5/25/100% по этому прогону подтвердить нельзя; canary остаётся целью плана.
+
+
+## GitHub Actions staging CD (18.12.2026)
+
+Run 50339475840 (`staging-cd.yml`, main @ 4b19f85): success, 3m40s. Job rebuilt the patched image (digest `sha256:1bc7c44…`), previous ready 8.59 s, candidate ready 3.29 s, rollback 3.25 s / failCount 2, DRILL OK. Evidence: `github-actions-50339475840/summary.json` и `drill.log`, `run.json`.

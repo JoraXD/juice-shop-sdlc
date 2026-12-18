@@ -1,0 +1,2 @@
+js-cd-green	Exited (137) 3 seconds ago	juiceshop-patched:sdlc	
+js-cd-blue	Up 2 seconds	bkimminich/juice-shop:v20.2.0	127.0.0.1:3017->3000/tcp

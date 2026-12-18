@@ -1,0 +1,1 @@
+{"conclusion":"success","created":"2026-12-18T16:34:20Z","event":"push","id":50339475840,"sha":"4b19f85f60708226ecf88ba0aad177f19cc62cfd","started":"2026-12-18T16:34:20Z","title":"Run staging promotion and rollback from GitHub Actions","updated":"2026-12-18T16:38:08Z","url":"https://github.com/JoraXD/juice-shop-sdlc/actions/runs/50339475840","workflow":"Staging CD drill"}
